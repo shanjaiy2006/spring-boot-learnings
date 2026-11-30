@@ -40,9 +40,9 @@ public class JwtFilter extends OncePerRequestFilter {
                 if (userOptional.isPresent()) {
                     UserEntity userEntity = userOptional.get();
                     var authority = new SimpleGrantedAuthority("ROLE_" + userEntity.getRole().name());
+                    var auth = new UsernamePasswordAuthenticationToken(email, null, List.of(authority));
+                    SecurityContextHolder.getContext().setAuthentication(auth);
                 }
-                var auth = new UsernamePasswordAuthenticationToken(email, null, List.of());
-                SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }
 
